@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Framework de Prompt Arquitectónico – TechLead</title>
+
+    <!-- Bootstrap 5 -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- AOS -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+    <!-- Bootstrap Icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        background-color: #0f172a;
+        color: #e2e8f0;
+        font-family:
+          "Inter",
+          system-ui,
+          -apple-system,
+          sans-serif;
+      }
+
+      .hero {
+        padding: 80px 0 40px 0;
+        text-align: center;
+      }
+
+      .hero h1 {
+        font-weight: 700;
+        font-size: 2.8rem;
+      }
+
+      .hero p {
+        color: #94a3b8;
+        font-size: 1.1rem;
+      }
+
+      .card-tech {
+        background-color: #1e293b;
+        border: 1px solid #334155;
+        border-radius: 16px;
+        padding: 25px;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        min-height: 220px; /* asegura mismo tamaño visual */
+        position: relative;
+        overflow: hidden;
+      }
+
+      .card-tech:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+        border-color: #3b82f6;
+      }
+
+      .card-tech h5 {
+        font-weight: 600;
+        margin-top: 10px;
+      }
+
+      .card-tech .subtitle {
+        color: #94a3b8;
+        font-size: 0.9rem;
+      }
+
+      .card-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease;
+        margin-top: 15px;
+        font-size: 0.9rem;
+        color: #cbd5e1;
+      }
+
+      .card-tech.active .card-content {
+        max-height: 500px;
+      }
+
+      .icon {
+        font-size: 1.8rem;
+        color: #3b82f6;
+      }
+
+      footer {
+        margin-top: 80px;
+        padding: 30px 0;
+        border-top: 1px solid #334155;
+        text-align: center;
+        font-size: 0.85rem;
+        color: #94a3b8;
+      }
+
+      .center-highlight {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        background-color: #b55239; /* color ladrillo */
+        color: #ffffff;
+        border: none;
+      }
+
+      .center-highlight h4 {
+        color: #ffffff;
+        font-weight: 600;
+        font-size: 1.4rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="hero">
+        <h1>Framework de Prompt Arquitectónico</h1>
+        <p>
+          Versión TechLead – Precisión estructural para diseñar prompts de alta
+          calidad
+        </p>
+      </div>
+
+      <div class="row row-cols-1 row-cols-md-3 g-4">
+        <!-- Card Template -->
+        <div class="col" data-aos="fade-up">
+          <div class="card-tech" onclick="toggleCard(this)">
+            <i class="bi bi-diagram-3 icon"></i>
+            <h5>1. Contexto Técnico</h5>
+            <div class="subtitle">Entorno y stack del sistema</div>
+            <div class="card-content">
+              Define arquitectura, stack, dominio y madurez del sistema.<br /><br />
+              • Tecnologías<br />
+              • Integraciones<br />
+              • Tipo de sistema<br /><br />
+              <em>Reduce ambigüedad semántica desde el inicio.</em>
+            </div>
+          </div>
+        </div>
+
+        <div class="col" data-aos="fade-up" data-aos-delay="100">
+          <div class="card-tech" onclick="toggleCard(this)">
+            <i class="bi bi-building icon"></i>
+            <h5>2. Dominio del Problema</h5>
+            <div class="subtitle">Área de negocio involucrada</div>
+            <div class="card-content">
+              Identifica proceso, actor e impacto.<br /><br />
+              • Riesgo operativo<br />
+              • Impacto comercial<br /><br />
+              <em>Conecta técnica con negocio.</em>
+            </div>
+          </div>
+        </div>
+
+        <div class="col" data-aos="fade-up" data-aos-delay="200">
+          <div class="card-tech" onclick="toggleCard(this)">
+            <i class="bi bi-exclamation-triangle icon"></i>
+            <h5>3. Problema Específico</h5>
+            <div class="subtitle">Fenómeno observable y medible</div>
+            <div class="card-content">
+              Describe síntomas concretos y métricas.<br /><br />
+              • Latencia<br />
+              • Errores<br />
+              • Condiciones de falla<br /><br />
+              <em>Evita generalidades.</em>
+            </div>
+          </div>
+        </div>
+
+        <div class="col" data-aos="fade-up">
+          <div class="card-tech" onclick="toggleCard(this)">
+            <i class="bi bi-lock icon"></i>
+            <h5>4. Restricciones Reales</h5>
+            <div class="subtitle">Límites no negociables</div>
+            <div class="card-content">
+              Establece lo que no puede romperse.<br /><br />
+              • Regulaciones<br />
+              • Arquitectura existente<br />
+              • Presupuesto<br /><br />
+              <em>Elimina soluciones inviables.</em>
+            </div>
+          </div>
+        </div>
+
+        <div class="col" data-aos="zoom-in">
+          <div class="card-tech center-highlight">
+            <h4 class="m-0">FPA – TechLead Edition</h4>
+          </div>
+        </div>
+
+        <div class="col" data-aos="fade-up">
+          <div class="card-tech" onclick="toggleCard(this)">
+            <i class="bi bi-bullseye icon"></i>
+            <h5>5. Objetivo Arquitectónico</h5>
+            <div class="subtitle">Definición de éxito técnico</div>
+            <div class="card-content">
+              Establece qué significa éxito.<br /><br />
+              • Performance<br />
+              • Seguridad<br />
+              • Escalabilidad<br /><br />
+              <em>Orienta la optimización.</em>
+            </div>
+          </div>
+        </div>
+
+        <div class="col" data-aos="fade-up">
+          <div class="card-tech" onclick="toggleCard(this)">
+            <i class="bi bi-layers icon"></i>
+            <h5>6. Nivel de Profundidad</h5>
+            <div class="subtitle">Grado de detalle esperado</div>
+            <div class="card-content">
+              Define si quieres:<br /><br />
+              • Conceptual<br />
+              • Diseño detallado<br />
+              • Código productivo<br /><br />
+              <em>Ajusta densidad técnica.</em>
+            </div>
+          </div>
+        </div>
+
+        <div class="col" data-aos="fade-up" data-aos-delay="100">
+          <div class="card-tech" onclick="toggleCard(this)">
+            <i class="bi bi-layout-text-window icon"></i>
+            <h5>7. Formato de Salida</h5>
+            <div class="subtitle">Estructura deseada</div>
+            <div class="card-content">
+              Especifica formato:<br /><br />
+              • Lista<br />
+              • Tabla<br />
+              • Código<br />
+              • Análisis comparativo<br /><br />
+              <em>Reduce ambigüedad estructural.</em>
+            </div>
+          </div>
+        </div>
+
+        <div class="col" data-aos="fade-up" data-aos-delay="200">
+          <div class="card-tech" onclick="toggleCard(this)">
+            <i class="bi bi-check2-square icon"></i>
+            <h5>8. Criterios de Evaluación</h5>
+            <div class="subtitle">Principios de decisión</div>
+            <div class="card-content">
+              Prioriza explícitamente:<br /><br />
+              • Seguridad &gt; Simplicidad<br />
+              • Escalabilidad &gt; Rapidez<br />
+              • Dominio &gt; Pragmatismo<br /><br />
+              <em>Fuerza decisiones bajo criterio.</em>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        Framework de Prompt Arquitectónico – Versión TechLead<br />
+        Co-creado por ChatGPT y José Luis Galvis<br />
+        Para la continuidad y excelencia en el desarrollo de software
+      </footer>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+      AOS.init({ duration: 800, once: true });
+
+      function toggleCard(card) {
+        card.classList.toggle("active");
+      }
+    </script>
+  </body>
+</html>
